@@ -10,6 +10,22 @@ Useful here since the local GPU (GTX 1650 Ti, 4GB) can't hold a 7B model normall
 pip install -r requirements.txt
 ```
 
+If you have an NVIDIA GPU, make sure `pip install torch` actually gave you a CUDA
+build, not the CPU-only one (plain `pip install torch` on Windows can silently
+resolve to CPU-only, which makes AirLLM fail with
+`AssertionError: Torch not compiled with CUDA enabled`). Check with:
+
+```
+python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
+```
+
+If it prints `False` or a version ending in `+cpu`, reinstall with the CUDA index
+matching your driver (CUDA 12.6 works with recent drivers):
+
+```
+pip install --index-url https://download.pytorch.org/whl/cu126 torch
+```
+
 First run of either script downloads the model from Hugging Face and splits it into
 per-layer shards on disk (needs free disk space roughly equal to the model size).
 Later runs reuse the shards and start faster.

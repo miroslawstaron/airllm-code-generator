@@ -20,7 +20,7 @@ input_text = ["Write a Python function that returns the nth Fibonacci number."]
 input_tokens = model.tokenizer(
     input_text,
     return_tensors="pt",
-    return_attention_mask=False,
+    return_attention_mask=True,
     truncation=True,
     max_length=MAX_LENGTH,
     padding=False,
@@ -28,6 +28,7 @@ input_tokens = model.tokenizer(
 
 generation_output = model.generate(
     input_tokens["input_ids"].to(DEVICE),
+    attention_mask=input_tokens["attention_mask"].to(DEVICE),
     max_new_tokens=MAX_NEW_TOKENS,
     use_cache=True,
     return_dict_in_generate=True,

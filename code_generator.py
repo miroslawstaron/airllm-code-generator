@@ -44,15 +44,17 @@ def generate_code(model, task):
     inputs = model.tokenizer(
         prompt,
         return_tensors="pt",
-        return_attention_mask=False,
+        return_attention_mask=True,
         truncation=True,
         max_length=4096,
         padding=False,
     )
     input_ids = inputs["input_ids"].to(DEVICE)
+    attention_mask = inputs["attention_mask"].to(DEVICE)
 
     generation_output = model.generate(
         input_ids,
+        attention_mask=attention_mask,
         max_new_tokens=MAX_NEW_TOKENS,
         use_cache=True,
         return_dict_in_generate=True,
