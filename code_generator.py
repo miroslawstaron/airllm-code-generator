@@ -10,7 +10,7 @@ import time
 import torch
 from airllm import AutoModel
 
-MODEL_NAME = os.environ.get("AIRLLM_MODEL", "Qwen/Qwen2.5-Coder-7B-Instruct")
+MODEL_NAME = os.environ.get("AIRLLM_MODEL", "Qwen/Qwen2.5-Coder-1.5B-Instruct")
 MAX_NEW_TOKENS = int(os.environ.get("AIRLLM_MAX_NEW_TOKENS", "1024"))
 OUTPUT_DIR = "generated"
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"

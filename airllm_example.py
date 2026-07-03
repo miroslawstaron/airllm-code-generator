@@ -5,7 +5,7 @@ See https://github.com/lyogavin/airllm
 import torch
 from airllm import AutoModel
 
-MODEL_NAME = "Qwen/Qwen2.5-Coder-7B-Instruct"
+MODEL_NAME = "Qwen/Qwen2.5-Coder-1.5B-Instruct"
 MAX_LENGTH = 128
 MAX_NEW_TOKENS = 64
 
